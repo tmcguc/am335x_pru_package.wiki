@@ -1,8 +1,9 @@
 It looks like you can only flash specially-crafted images to the eMMC: 
-This was tested by Andrew Righter using Ubuntu 13.04 on a Beagle Bone Black.
+This was tested by @theqlabs using Ubuntu 13.04 on a Beagle Bone Black.
 
 STEPS: 
-Download eMMC crafted image of Ubuntu 13.04: 
+Download eMMC crafted image of Ubuntu 13.04:
+ 
 http://rcn-ee.net/deb/flasher/raring/BBB-eMMC-flasher-ubuntu-13.04-2013-10-08.img.xz
 
 Follow directions in [1]:
