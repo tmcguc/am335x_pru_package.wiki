@@ -12,8 +12,8 @@ If you moved the MLO file and can not access it after rebooting your Beagle Bone
 THERE IS HOPE! 
 You can just boot from the SD card and mount:
 `
-/dev/mmcblk1p1 (to /uboot/boot)
-/dev/mmcblk1p2 (to /media/<any-dir-name>)
+mount /dev/mmcblk1p1 /uboot/boot
+mount /dev/mmcblk1p2 /media/<any-dir-name
 `
 
 You can recover the MLO file from the file system mounted in /media/<any-dir-name> and place it back into the /uboot/boot/ directory. This will allow the Beagle Bone Black to boot back into the eMMC by default.
