@@ -13,6 +13,7 @@ http://elinux.org/Beagleboard:Ubuntu_On_BeagleBone_Black
 
 
 References:
+
 [0] - http://learn.adafruit.com/beaglebone-black-installing-operating-systems/ubuntu
 
 [1] - http://elinux.org/Beagleboard:Ubuntu_On_BeagleBone_Black
