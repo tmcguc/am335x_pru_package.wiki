@@ -7,6 +7,10 @@ http://learn.adafruit.com/setting-up-io-python-library-on-beaglebone-black/insta
 You will need to get dtc installed and running before pru works
     http://rampic.com/beagleboneblack/
 
+Hipster circuits has a nice page setting up the PRU device tree
+
+> http://hipstercircuits.com/category/pru/
+
 
 so we can compile code right on the beagle bone goes really fast.. so no need to muck about with cross compiling.
 So far I was able to get both examples to work and modify them and re-compile.
