@@ -1,11 +1,14 @@
  * Welcome to the am335x_pru_package wiki!
 
 
-following these instructions: http://blog.boxysean.com/2012/08/12/first-steps-with-the-beaglebone-pru/ I went ahead and installed: sudo apt-get build essential to install gcc etc.. follwed instructions here:
-http://learn.adafruit.com/setting-up-io-python-library-on-beaglebone-black/installation-on-ubuntu
+following these instructions: http://blog.boxysean.com/2012/08/12/first-steps-with-the-beaglebone-pru/ 
+
+I went ahead and installed: sudo apt-get build essential to install gcc etc.. followed instructions here:
+>http://learn.adafruit.com/setting-up-io-python-library-on-beaglebone-black/installation-on-ubuntu
 
 You will need to get dtc installed and running before pru works:
 >http://rampic.com/beagleboneblack/
+>I am sure there are better resources
 
 Ladyada has some good infor about device trees and overlays:
 >http://learn.adafruit.com/introduction-to-the-beaglebone-black-device-tree/overview
