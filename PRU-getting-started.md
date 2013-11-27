@@ -26,4 +26,5 @@ PyPruss was a bit of a disappointment and didn't really make anything easier: bu
 
 References:
 >http://www.element14.com/community/community/knode/single-board_computers/next-gen_beaglebone/blog/2013/05/22/bbb--working-with-the-pru-icssprussv2
+
 >http://www.element14.com/community/message/75911/l/re-have-a-question-about-the-next-gen-beaglebone-ask-it-here#75911
