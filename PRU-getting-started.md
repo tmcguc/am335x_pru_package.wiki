@@ -1,4 +1,4 @@
-Welcome to the am335x_pru_package wiki!
+ * Welcome to the am335x_pru_package wiki!
 
 
 following these instructions: http://blog.boxysean.com/2012/08/12/first-steps-with-the-beaglebone-pru/ I went ahead and installed: sudo apt-get build essential to install gcc etc.. follwed instructions here:
