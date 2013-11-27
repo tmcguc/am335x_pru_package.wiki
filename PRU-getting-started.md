@@ -10,6 +10,10 @@ You will need to get dtc installed and running before pru works:
 Ladyada has some good infor about device trees and overlays:
 >http://learn.adafruit.com/introduction-to-the-beaglebone-black-device-tree/overview
 
+These are the guys who actually came up with the device tree:
+>https://docs.google.com/document/d/17P54kZkZO_-JtTjrFuVz-Cp_RMMg7GB_8W9JK9sLKfA/edit?hl=en&forcehl=1#heading=h.pjzkl7cn920y
+
+
 Hipster circuits has a nice page setting up the PRU device tree
 
 > http://hipstercircuits.com/category/pru/
