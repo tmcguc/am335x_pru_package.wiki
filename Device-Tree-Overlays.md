@@ -6,6 +6,8 @@ Luckily we get to stand on the shoulders of many amazing developers and utilize 
 
 An DTBO, or Overlay file, is one that can be loaded directly into a running kernel rather than on reboot of the device. A handy trick for complete usability and an obvious disdain for doing kernel development and recompiling (YUCK!)
 
+These files have the format: ${PART_NUMBER}-${REV}.dt* - In our example below BB-PRU is the part number and 00A0 is the revision.
+
 For reference some DTC commands on how to compile and load DTBO files: 
 `dtc -O dtb -o BB-PRU-00A0.dtbo -b 0 -@ BB-PRU-00A0.dts`
 
