@@ -1,6 +1,7 @@
 So in the 3.8 kernel being used on the Beagle Bone Black (BBB), the ridiculous board files have been removed thanks to a rant by Linus, ARM developers started to support the idea of Device Tree Data Structures. Device Trees are simply files that contain information for the kernel about how to configure the device (which components to enable, GPIO settings, input/output directions, etc.) It seems that the Device Tree support happened during the jump from 3.2 to 3.8 kernel. During this jump you would edit DTS (text-based) files with the configuration of your choice, compile these DTS files into DTB files and load them on a hardware reboot. 
 
 Luckily we get to stand on the shoulders of many amazing developers and utilize what are called Device Tree Overlay files, DTBO ... created in the exact same way: Writing DTS files and compiling them using DTC but with the -@ flag, to ensure the system knows it's an Overlay file and not a normal DTB file.
+
 **Note: the -@ flag was not supported natively with DTC so a [patch](https://github.com/beagleboard/meta-beagleboard/blob/96bb2c4ca95cba3b78615c4363c65fcd65cb188a/common-bsp/recipes-kernel/dtc/dtc/0001-dtc-Dynamic-symbols-fixup-support.patch) exists online to add support and then you just need to recompile DTC on the BBB to compile overlay (dtbo) files correctly.** 
 
 **What is the difference between DTB and DTBO you ask?**
