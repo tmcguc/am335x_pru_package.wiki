@@ -21,12 +21,19 @@ Load:
 
 Verify FW Loaded:
 `cat /sys/devices/bone_capemgr.9/slots`
+
 > 0: 54:PF--- 
+
 > 1: 55:PF--- 
+
 > 2: 56:PF--- 
+
 > 3: 57:PF--- 
+
 > 4: ff:P-O-L Bone-LT-eMMC-2G,00A0,Texas Instrument,BB-BONE-EMMC-2G
+
 > 5: ff:P-O-L Bone-Black-HDMI,00A0,Texas Instrument,BB-BONELT-HDMI
+
 > 6: ff:P-O-L Override Board Name,00A0,Override Manuf,BB-PRU
 
 To Remove Loaded Firmware (6):
