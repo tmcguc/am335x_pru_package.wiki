@@ -2,7 +2,8 @@ So in the 3.8 kernel being used on the Beagle Bone Black (BBB), the ridiculous b
 
 Luckily we get to stand on the shoulders of many amazing developers and utilize what are called Device Tree Overlay files, DTBO ... created in the exact same way: Writing DTS files and compiling them using DTC but with the -@ flag, to ensure the system knows it's an Overlay file and not a normal DTB file. 
 
-What is the difference between DTB and DTBO you ask? 
+**What is the difference between DTB and DTBO you ask?**
+
 An DTBO, or Overlay file, is one that can be loaded directly into a running kernel rather than on reboot of the device. A handy trick for complete usability and an obvious disdain for doing kernel development and recompiling (YUCK!)
 
 For reference some DTC commands on how to compile and load DTBO files: 
