@@ -19,8 +19,22 @@ Then:
 Load:
 `echo BB-PRU:00A0 > /sys/devices/bone_capemgr.9/slots`
 
-Verify:
+Verify FW Loaded:
+`cat /sys/devices/bone_capemgr.9/slots`
+     0: 54:PF--- 
+     1: 55:PF--- 
+     2: 56:PF--- 
+     3: 57:PF--- 
+     4: ff:P-O-L Bone-LT-eMMC-2G,00A0,Texas Instrument,BB-BONE-EMMC-2G
+     5: ff:P-O-L Bone-Black-HDMI,00A0,Texas Instrument,BB-BONELT-HDMI
+     6: ff:P-O-L Override Board Name,00A0,Override Manuf,BB-PRU
+
+To Remove Loaded Firmware (6):
+`echo -6 > /sys/devices/bone_capemgr.9/slots`
+
+Verify Pins:
 `cat /sys/kernel/debug/gpio`
 
 Reference:
 [Hipster Circuits - PRU](www.hipstercircuits.com/category/pru)
+[Beaglebone and the 3.8 Kernel](https://docs.google.com/document/d/17P54kZkZO_-JtTjrFuVz-Cp_RMMg7GB_8W9JK9sLKfA/edit?hl=en&forcehl=1&pli=1#)
