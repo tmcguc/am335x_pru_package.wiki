@@ -1,0 +1,21 @@
+So in the 3.8 kernel being used on the Beagle Bone Black (BBB), the ridiculous board files have been removed thanks to a rant by Linus, ARM developers started to support the idea of Device Tree Data Structures. Device Trees are simply files that contain information for the kernel about how to configure the device (which components to enable, GPIO settings, input/output directions, etc.) It seems that the Device Tree support happened during the jump from 3.2 to 3.8 kernel. During this jump you would edit DTS (text-based) files with the configuration of your choice, compile these DTS files into DTB files and load them on a hardware reboot. 
+
+Luckily we get to stand on the shoulders of many amazing developers and utilize what are called Device Tree Overlay files, DTBO ... created in the exact same way: Writing DTS files and compiling them using DTC but with the -@ flag, to ensure the system knows it's an Overlay file and not a normal DTB file. 
+
+What is the difference between DTB and DTBO you ask? 
+An DTBO, or Overlay file, is one that can be loaded directly into a running kernel rather than on reboot of the device. A handy trick for complete usability and an obvious disdain for doing kernel development and recompiling (YUCK!)
+
+For reference some DTC commands on how to compile and load DTBO files: 
+`dtc -O dtb -o BB-PRU-00A0.dtbo -b 0 -@ BB-PRU-00A0.dts`
+
+Then: 
+`cp BB-PRU-00A0.dtbo /lib/firmware/`
+
+Load:
+`echo BB-PRU:00A0 > /sys/devices/bone_capemgr.9/slots`
+
+Verify:
+`cat /sys/kernel/debug/gpio`
+
+Reference:
+[Hipster Circuits - PRU](www.hipstercircuits.com/category/pru)
