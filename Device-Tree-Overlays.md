@@ -43,5 +43,5 @@ Verify Pins:
 `cat /sys/kernel/debug/gpio`
 
 Reference:
-[Hipster Circuits - PRU](www.hipstercircuits.com/category/pru)
-[Beaglebone and the 3.8 Kernel](https://docs.google.com/document/d/17P54kZkZO_-JtTjrFuVz-Cp_RMMg7GB_8W9JK9sLKfA/edit?hl=en&forcehl=1&pli=1#)
+1. [Hipster Circuits - PRU](www.hipstercircuits.com/category/pru)
+2. [Beaglebone and the 3.8 Kernel](https://docs.google.com/document/d/17P54kZkZO_-JtTjrFuVz-Cp_RMMg7GB_8W9JK9sLKfA/edit?hl=en&forcehl=1&pli=1#)
