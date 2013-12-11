@@ -45,3 +45,5 @@ Verify Pins:
 Reference:
 1. [Hipster Circuits - PRU](www.hipstercircuits.com/category/pru)
 2. [Beaglebone and the 3.8 Kernel](https://docs.google.com/document/d/17P54kZkZO_-JtTjrFuVz-Cp_RMMg7GB_8W9JK9sLKfA/edit?hl=en&forcehl=1&pli=1#)
+
+echo BB-SPI0-01:00A0 > /sys/devices/bone_capemgr.9/slots
