@@ -8,5 +8,5 @@ TPTC2 0x49A0_0000 to 0x49AF_FFFF
 
 
 ### Event Registers (ER) offset 0x1000
-Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request
+Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request  
 This should be the only event we will need to 
