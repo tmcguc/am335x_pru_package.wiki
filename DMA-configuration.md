@@ -85,13 +85,12 @@ BCNTRLD |1|  ( only revelvant in A sychronzied transfer set to BCNT
 Write to address together:
 > LINK << 16| BCNTRLD
 
-
+### Source and Destination C Count Index (byte offset = 0x18)
 
  
 
 
-
-
+### C Count and Reserved block (byte offset = 0x1c)
 
 
 
