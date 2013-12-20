@@ -9,7 +9,7 @@ TPTC2 0x49A0_0000 to 0x49AF_FFFF
 Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request it is a directly mapped event.  
 This should be the only event we will need to enable.  
 
-### DCHMAP17, offset should be 0x144 for event 17   
+### DCHMAP17, (offset should be 0x144) for event 17   
 |PaRAM << 5| PaRAM set number for DMA channel goes from 0x0 to 0xFF (255) written to bits 13-5  
 *You determine what the PaRAM set number is  make it go to PING sir  
 
@@ -33,6 +33,9 @@ Clear bit 17 |1 << 17| writing zero has no effect, lets you change things withou
 USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
 Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)  
 *you choose which parameter set to use  
+
+### OPT channel options Parameter (byte offset = 0x0)  
+PRIV |0 << 0| (set to user level) 
 
 
 
