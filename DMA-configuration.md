@@ -103,3 +103,19 @@ RSVD = 0x0000 (always write 0 to here)
 Write as 32 bit word:
 >CCNT << 16 | RSVD
   
+
+## IER Register (offset = 0x1050) Interrupt enable
+Interrupt enable register cannot be used directly  
+Use IESR and IECR to set and clear interrupts
+
+All we need for our purposes is to make sure bit 17 is set and not screw up anything else....
+
+### IESR Register(offset = 0x1060) 
+To enable bit 17 in IER:  
+IESR |1 << 17| (write a one into it)
+
+### IECR Register(offset = 0x1058)  
+writing a 1 will clear the bit in IER  
+IECR |1 << 17|
+
+ 
