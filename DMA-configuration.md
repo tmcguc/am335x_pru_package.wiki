@@ -26,6 +26,8 @@ Set bit  17 |1<<17| writing 0 has no effect
 EECR Register (offset = 0x1028)   
 Clear bit 17 |1 << 17| writing zero has no effect, lets you change things without messing up other events good thinking TI...  
 
+### DMAQNUM0 to DMAQNUM7, not sure about these yet either
+
 
  
 
