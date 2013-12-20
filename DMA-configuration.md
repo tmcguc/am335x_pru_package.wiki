@@ -97,4 +97,9 @@ Write as 32 bit word:
 
 ### C Count and Reserved block (byte offset = 0x1c)
 
+CCNT  ( variable should be (samples_per_point) x (points_per_line)
 
+RSVD = 0x0000 (always write 0 to here)
+Write as 32 bit word:
+>CCNT << 16 | RSVD
+  
