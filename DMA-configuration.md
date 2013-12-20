@@ -7,6 +7,9 @@ TPTC2 0x49A0_0000 to 0x49AF_FFFF
 
 
 
-### Event Registers (ER) offset 0x1000
-Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request  
-This should be the only event we will need to 
+### Event Registers (ER) offset 0x1000 this is a read only register
+Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request it is a directly mapped event.  
+This should be the only event we will need to enable.  
+
+### DCHMAP17, offset should be 0x144 for event 17   
+|PaRAM << 5| PaRAM set number for DMA channel goes from 0x0 to 0xFF (255) written too bits 13-5
