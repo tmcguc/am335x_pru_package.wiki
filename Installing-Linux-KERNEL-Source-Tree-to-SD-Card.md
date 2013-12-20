@@ -81,5 +81,9 @@ Finally, you have to link the Linux Kernel directory to your rootfs so:
 
 *Note: uname -r prints the kernel version you're running. when you download the linux kernel source tree or headers, you need to verify you download the correct one for your kernel. the script should do this automatically. For example: my kernel is: *linux-3.8.13-bone28**
 
+### Step 4: Build all the damn kernel drivers you want
 
+**Do a sexy dance**
+
+[Thank Robert C Nelson](mailto:robertcnelson@gmail.com)
 
