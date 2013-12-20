@@ -35,13 +35,13 @@ Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)
 *you choose which parameter set to use  
 
 ### OPT channel options Parameter (byte offset = 0x0)  
-PRIV \t |0 << 31| (set to user level, default)   
+PRIV     |0 << 31| (set to user level, default)   
 TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)  
-FWID |0x2 << 8| ( FIFO width is 32 bits, can possibly change this latter to work with A synchronized transfers 256 bits)  
-STATIC |0 << 3| (set is not static, default PaRAM is linked)
-SYNCDIM |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)
-DAM |0 << 1| (increment mode, default)
-SAM |1 << 0 | (constant addressing mode source is a FIFO)
+FWID     |0x2 << 8| ( FIFO width is 32 bits, can possibly change this latter to work with A synchronized transfers 256 bits)  
+STATIC   |0 << 3| (set is not static, default PaRAM is linked)
+SYNCDIM  |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)
+DAM      |0 << 1| (increment mode, default)
+SAM      |1 << 0| (constant addressing mode source is a FIFO)
 
 
 
