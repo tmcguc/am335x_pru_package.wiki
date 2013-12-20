@@ -29,6 +29,13 @@ Clear bit 17 |1 << 17| writing zero has no effect, lets you change things withou
 ### DMAQNUM0 to DMAQNUM7, not sure about these yet either
 
 
+## Parameter RAM   
+USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
+Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)  
+*you choose which parameter set to use  
+
+
+
  
 
 
