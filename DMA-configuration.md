@@ -35,7 +35,9 @@ Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)
 *you choose which parameter set to use  
 
 ### OPT channel options Parameter (byte offset = 0x0)  
-PRIV |0 << 0| (set to user level) 
+PRIV |0 << 0| (set to user level)   
+TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)  
+
 
 
 
