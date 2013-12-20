@@ -23,7 +23,7 @@ To write to EER you have to set the bit in EESR event enable set register
 EESR Register (offset = 0x1030)  
 Set bit  17 |1<<17| writing 0 has no effect   
 
-EECR Register (offset = 0x1028)
+EECR Register (offset = 0x1028)   
 Clear bit 17 |1 << 17| writing zero has no effect, lets you change things without messing up other events good thinking TI...  
 
 
