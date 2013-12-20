@@ -44,9 +44,22 @@ DAM      |0 << 1| (increment mode, default)
 SAM      |1 << 0| (constant addressing mode source is a FIFO)    
 
 
+### Channel Source Address (byte offset = 0x4)   
+SRC = 0x480301a0 ( McSPI0 CS0 DAFRX)   
+
+
+
+### Count for 1st Dimension and 2nd (byte offset = 0x8)
+Count for 1st Dimension: 
+> ACNT = 4 (4 bytes in 32 bit word use this at first, test other values latter)  
+
+
 
  
+### Channel Destination Address ( byte offset = 0xc)
+*DST = set to PING or PONG BLOCK
 
+ 
 
 
 
