@@ -51,8 +51,11 @@ SRC = 0x480301a0 ( McSPI0 CS0 DAFRX)
 
 ### Count for 1st Dimension and 2nd (byte offset = 0x8)
 Count for 1st Dimension: 
-> ACNT = 4 (4 bytes in 32 bit word use this at first, test other values latter)  
-
+> ACNT = 4 (4 bytes in 32 bit word use this at first, test other values latter)   
+Count for 2nd Dimension:  
+> BCNT = 1 (Variable 1 to 8 for the number of ADC channels)  
+Write these as 32 bit word  
+> ACNT << 16 | BCNT
 
 
  
