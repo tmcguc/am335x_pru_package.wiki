@@ -62,10 +62,21 @@ Write these as 32 bit word
 
  
 ### Channel Destination Address ( byte offset = 0xc)
-*DST = set to PING or PONG BLOCK
+DST = set to PING or PONG BLOCK
+* you choose these starting block for PING and PONG
+
+### BCNT index Source and Destination (byte offset = 0x10)   
+
+Source BCNT Index:  
+>SRCBIDX |0x0| (source BCNT index set to 0 constant addressing mode)  
+
+Destination BCNT Index:
+> DSTBIDX |0x4| (I think this is correct for every BCNt we increment 4 bytes size in offsets in a frame)
+
+ Write these as 32 bit word :
+> SRCBIDX << 16 | DSTBIDX
 
  
-
 
 
 
