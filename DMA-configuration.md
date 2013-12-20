@@ -87,10 +87,14 @@ Write to address together:
 
 ### Source and Destination C Count Index (byte offset = 0x18)
 
- 
+SRCCIDX should be 0 ( source is in constant address mode)
+
+DSTCIDX ( should be ACNT x BCNT) for AB sync transfers
+
+Write as 32 bit word:
+>SRCCIDX << 16 | DSTCIDX
 
 
 ### C Count and Reserved block (byte offset = 0x1c)
-
 
 
