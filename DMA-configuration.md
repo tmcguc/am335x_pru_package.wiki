@@ -63,7 +63,7 @@ Write these as 32 bit word
  
 ### Channel Destination Address ( byte offset = 0xc)
 DST = set to PING or PONG BLOCK
-* you choose these starting block for PING and PONG
+ *you choose these starting block for PING and PONG
 
 ### BCNT index Source and Destination (byte offset = 0x10)   
 
@@ -76,8 +76,18 @@ Destination BCNT Index:
  Write these as 32 bit word :
 > SRCBIDX << 16 | DSTBIDX
 
- 
+### LINK address and BCNT reload (byte offset = 0x14)  
+LINK address
+ *you set this PING or PONG PaRAM address
 
+BCNTRLD |1|  ( only revelvant in A sychronzied transfer set to BCNT
+
+Write to address together:
+> LINK << 16| BCNTRLD
+
+
+
+ 
 
 
 
