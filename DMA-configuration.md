@@ -16,15 +16,15 @@ This should be the only event we will need to enable.
 ### Shadow Regions DRAE0 etc.. not sure about these yet..   
 
 
-### Event Enable Register
+## Event Enable Register
 EER is read only (offset = 0x1020)  
 To write to EER you have to set the bit in EESR event enable set register  
 
 EESR Register (offset = 0x1030)  
-Set bit  17 |1<<17| writing 0 has no effect   
+Set bit  17 |1 << 17| (writing 0 has no effect)
 
 EECR Register (offset = 0x1028)   
-Clear bit 17 |1 << 17| writing zero has no effect, lets you change things without messing up other events good thinking TI...  
+Clear bit 17 |1 << 17| (writing 0 has no effect, lets you change things without messing up other events good thinking TI...)   
 
 ### DMAQNUM0 to DMAQNUM7, not sure about these yet either
 
@@ -39,11 +39,13 @@ PRIV |0 << 31| (set to user level, default)
 TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)  
 FWID |0x2 << 8| ( FIFO width is 32 bits, can possibly change this latter to work with A synchronized transfers 256 bits)  
 STATIC |0 << 3| (set is not static, default PaRAM is linked)
+SYNCDIM |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)
+DAM |0 << 1| (increment mode, default)
+SAM |1 << 0 | (constant addressing mode source is a FIFO)
 
 
 
  
-
 
 
 
