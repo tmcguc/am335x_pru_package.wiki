@@ -5,14 +5,37 @@ TPTC0 (EDMATC0) 0x4980_0000 to 0x498F_FFFF
 TPTC1 0x4990_0000 to 0x499F_FFFF   
 TPTC2 0x49A0_0000 to 0x49AF_FFFF   
 
-
-
 ### Event Registers (ER) offset 0x1000 this is a read only register
 Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request it is a directly mapped event.  
 This should be the only event we will need to enable.  
 
 ### DCHMAP17, offset should be 0x144 for event 17   
 |PaRAM << 5| PaRAM set number for DMA channel goes from 0x0 to 0xFF (255) written to bits 13-5  
-*You determine what the PaRAM set number is  
+*You determine what the PaRAM set number is  make it go to PING sir  
+
+### Shadow Regions DRAE0 etc.. not sure about these yet..   
+
+
+### Event Enable Register
+EER is read only (offset = 0x1020)  
+To write to EER you have to set the bit in EESR event enable set register  
+
+EESR Register (offset = 0x1030)  
+Set bit  17 |1<<17| writing 0 has no effect   
+
+EECR Register (offset = 0x1028)
+Clear bit 17 |1 << 17| writing zero has no effect, lets you change things without messing up other events good thinking TI...  
+
+
+ 
+
+
+
+
+
+
+
+
+
 
 
