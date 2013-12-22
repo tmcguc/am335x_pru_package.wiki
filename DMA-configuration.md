@@ -30,6 +30,8 @@ Clear bit 17 |1 << 17| (writing 0 has no effect, lets you change things without 
 
 
 ## Parameter RAM   
+according to http://processors.wiki.ti.com/index.php/AM335x_EDMA_Driver%27s_Guide#Building_into_Kernel :  The system integrator should make sure that the DMA channels reserved to ARM side should also have the corresponding PaRAM Sets (at least) reserved to ARM side. Other PaRAM Sets available on the ARM side (lying between 64-255) could be used for link purpose.
+
 USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
 Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)  
 *you choose which parameter set to use  
