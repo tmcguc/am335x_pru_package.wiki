@@ -1,3 +1,10 @@
+*some Important Notes
+edma.c has good examples of how to set up the structs for param sets, although it does not appear to have an interface for linking param sets that point to each other.
+
+spi-omap2-mcspi.c shows how spi transfers can be coordinated using interupts etc.and requesting Channels.
+
+Long and short of it we can use these examples, but what we need is much simpler so we need less code.  
+
 ### Addres memory mapping offsets  
 
 TPCC (EDMA3CC) Address Block 0x4900_0000 to 0x490F_FFFF size 1MB   
