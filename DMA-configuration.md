@@ -136,3 +136,7 @@ Cannot be written to directly must be cleared from  ICR register
 Write here to clear interrupt after CPU grabs data from ping or pong buffer
 
 |1 << 17|  only interested in Channel 17
+
+##Important notes about interrupts
+
+Either the global or shadow regions for interrupts should be enabled but not both!!
