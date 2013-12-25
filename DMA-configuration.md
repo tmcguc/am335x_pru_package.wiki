@@ -135,8 +135,9 @@ Cannot be written to directly must be cleared from  ICR register
 ###ICR register (offset = 0x1070)
 Write here to clear interrupt after CPU grabs data from ping or pong buffer
 
-|1 << 17|  only interested in Channel 17
+
 
 ##Important notes about interrupts
 
-Either the global or shadow regions for interrupts should be enabled but not both!!
+Either the global or shadow regions for interrupts should be enabled but not both!!  
+Transfer completion codes can be mapped to different IPR bits, we need this to have two interrupts for ping and pong buffers
