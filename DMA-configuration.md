@@ -127,7 +127,7 @@ IESR |1 << 17| (write a one into it)
 writing a 1 will clear the bit in IER  
 IECR |1 << 17|
 
-## IPR Interrupt Pending register
+## IPR Interrupt Pending register (offset =  0x1068)
 if value in corresponding bit is 1 than the transfer has occurred for corresponding channel
 
 Cannot be written to directly must be cleared from  ICR register
