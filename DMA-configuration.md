@@ -1,9 +1,20 @@
 *some Important Notes
 edma.c has good examples of how to set up the structs for param sets, although it does not appear to have an interface for linking param sets that point to each other.
 
-spi-omap2-mcspi.c shows how spi transfers can be coordinated using interupts etc.and requesting Channels.
-
+spi-omap2-mcspi.c shows how spi transfers can be coordinated using interupts etc.and requesting Channels.   
 Long and short of it we can use these examples, but what we need is much simpler so we need less code.  
+
+
+## Seems pretty important   
+
+arch/arm/boot/dts/am33xx.dtsi  sets up spi0 and spi1 with EDMA channels this conflicts with what we need to enable for our DMA. this is included in :   
+linux-dev/KERNEL/arch/arm/boot/dts/am335x-boneblack.dts
+
+seems like we will have to deal with this to get stuff working...   
+
+
+
+
 
 ### Addres memory mapping offsets  
 
