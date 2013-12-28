@@ -57,10 +57,11 @@ Clear bit 17 |1 << 17| (writing 0 has no effect, lets you change things without 
 according to http://processors.wiki.ti.com/index.php/AM335x_EDMA_Driver%27s_Guide#Building_into_Kernel :  The system integrator should make sure that the DMA channels reserved to ARM side should also have the corresponding PaRAM Sets (at least) reserved to ARM side. Other PaRAM Sets available on the ARM side (lying between 64-255) could be used for link purpose.
 
 USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
-Parameter set number 1 (offset = EDMAbase + 0x4020 to 0x403f)  
+Parameter set number 17 (offset = EDMAbase + 0x4220 to 0x423f) 
+let's say we are using  64 PaRAM as well that would be(offset = EDMAbase + 0x4800 to 0x483f)
 *you choose which parameter set to use  
 
-### OPT channel options Parameter (byte offset = 0x0)  
+### OPT channel options Parameter (byte offset = 0x0) , are you down with OPT??     
 PRIV     |0 << 31| (set to user level, default)   
 TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)   
 TCC |TCC interrupt output << 12| this shows where transfer completion interrupt is mapped to the IPR register!  we will need to of these ping and pong!!!!     
