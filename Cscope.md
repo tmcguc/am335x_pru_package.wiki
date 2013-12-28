@@ -15,3 +15,6 @@ http://pintosiiith.wordpress.com/2012/09/18/using-cscope-and-ctags-to-navigate-p
 Install vim plugin
 
 http://www.thegeekstuff.com/2009/04/ctags-taglist-vi-vim-editor-as-sourece-code-browser/
+
+
+start vim or gvim from same place as cscope.out file is located
