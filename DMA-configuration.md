@@ -28,6 +28,9 @@ Event 17 SPIREVTO corresponds to McSPI0 CS0 Rx request it is a directly mapped e
 This should be the only event we will need to enable.  
 
 ### DCHMAP17, (offset should be 0x144) for event 17   
+
+offset starts at 0x100 and increment by 4 to end at 0x1fc for channel 63
+
 |PaRAM << 5| PaRAM set number for DMA channel goes from 0x0 to 0xFF (255) written to bits 13-5  
 *You determine what the PaRAM set number is  make it go to PING sir  
 
