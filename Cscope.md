@@ -18,3 +18,10 @@ http://www.thegeekstuff.com/2009/04/ctags-taglist-vi-vim-editor-as-sourece-code-
 
 
 start vim or gvim from same place as cscope.out file is located
+
+
+To start using 
+type  :cs add cscope.out 
+:TlistToggle
+
+go to function of interest and type "CTRL ]" to go to definition or "CRTL t" to go back
