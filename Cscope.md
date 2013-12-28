@@ -6,6 +6,7 @@ Once Cscope is installed run:
 
 cscope -Rbkq in the Kernel directory
 
-
+Useful file to map cscope functions to keys:  
+http://cscope.sourceforge.net/cscope_maps.vim
 
 http://pintosiiith.wordpress.com/2012/09/18/using-cscope-and-ctags-to-navigate-pintos-code/
