@@ -30,6 +30,8 @@ This should be the only event we will need to enable.
 
 ### DCHMAP17, (offset should be 0x144) for event 17   
 
+> for event (20 offset is 0x150)
+
 offset starts at 0x100 and increments by 4byte to end at 0x1fc for channel 63 so channel 17 is: 0x100 +0x44   
 
 |PaRAM << 5| PaRAM set number for DMA channel goes from 0x0 to 0xFF (255) written to bits 13-5  
@@ -59,7 +61,8 @@ according to http://processors.wiki.ti.com/index.php/AM335x_EDMA_Driver%27s_Guid
 USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
 Parameter set number 17 (offset = EDMAbase + 0x4220 to 0x423f) 
 let's say we are using  64 PaRAM as well that would be(offset = EDMAbase + 0x4800 to 0x483f)
-*you choose which parameter set to use  
+
+> test case event 20 that would be 20 (EDMAbase + 0x4280 to 0x429f)
 
 
 
