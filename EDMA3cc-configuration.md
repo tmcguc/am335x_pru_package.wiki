@@ -80,10 +80,14 @@ These are mostly the same as above
 PRIV     |0 << 31| (set to user level, default)   
 TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)   
 TCC |TCC interrupt output << 12| this shows where transfer completion interrupt is mapped to the IPR register!  we will need to of these ping and pong!!!!       
+
 > FWID    not needed    
 > STATIC   |1 << 3| (set is static)    !!!!     
-SYNCDIM  |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)      
+
+SYNCDIM  |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)  
+    
 DAM      |0 << 1| (increment mode, default)      
+
 > SAM      |0 << 0| No constant addressing mode source is not a FIFO !!!!     
 
 
