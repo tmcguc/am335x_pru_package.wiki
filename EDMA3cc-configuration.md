@@ -53,13 +53,15 @@ Clear bit 17 |1 << 17| (writing 0 has no effect, lets you change things without 
 ### DMAQNUM0 to DMAQNUM7, not sure about these yet either
 
 
-## Parameter RAM   
+# Parameter RAM   
 according to http://processors.wiki.ti.com/index.php/AM335x_EDMA_Driver%27s_Guide#Building_into_Kernel :  The system integrator should make sure that the DMA channels reserved to ARM side should also have the corresponding PaRAM Sets (at least) reserved to ARM side. Other PaRAM Sets available on the ARM side (lying between 64-255) could be used for link purpose.
 
 USE DCHMAP to configure with parameter set number table 11-5 in TRM documents offsets for each register.   
 Parameter set number 17 (offset = EDMAbase + 0x4220 to 0x423f) 
 let's say we are using  64 PaRAM as well that would be(offset = EDMAbase + 0x4800 to 0x483f)
 *you choose which parameter set to use  
+
+
 
 ### OPT channel options Parameter (byte offset = 0x0) , are you down with OPT??     
 PRIV     |0 << 31| (set to user level, default)   
@@ -72,9 +74,23 @@ DAM      |0 << 1| (increment mode, default)
 SAM      |1 << 0| (constant addressing mode source is a FIFO)    
 
 
+### EVENT 20 OPT channel options Parameter (byte offset = 0x0) , are you down with OPT??     
+These are mostly the same as above
+
+PRIV     |0 << 31| (set to user level, default)   
+TCIENTEN |1 << 20| (Transfer interrupt is enabled, to send to CPU IER bit also must be set)   
+TCC |TCC interrupt output << 12| this shows where transfer completion interrupt is mapped to the IPR register!  we will need to of these ping and pong!!!!     
+> FWID    not needed 
+> STATIC   |1 << 3| (set is static)    !!!!
+SYNCDIM  |1 << 2| ( AB synchronized transfers each event triggers transfer of BCNT arrays of ACNT bytes)    
+DAM      |0 << 1| (increment mode, default)    
+> SAM      |0 << 0| No constant addressing mode source is not a FIFO !!!!
+
+
 ### Channel Source Address (byte offset = 0x4)   
 SRC = 0x480301a0 ( McSPI0 CS0 DAFRX)   
 
+>  For event 20 you define this!
 
 
 ### Count for 1st Dimension and 2nd (byte offset = 0x8)
@@ -107,6 +123,7 @@ Destination BCNT Index:
 ### LINK address and BCNT reload (byte offset = 0x14)  
 LINK address
  *you set this PING or PONG PaRAM address
+> No need to link for test case event 20
 
 BCNTRLD |1|  ( only revelvant in A sychronzied transfer set to BCNT
 
