@@ -1,3 +1,31 @@
+### Setting up BBB for EDMA3 Transfers
+
+__Reminder: (Terrence: I would look at the SYSCONFIG and CCCFG register using devmem2)__
+
+ 13  * This EDMA3 programming framework exposes two basic kinds of resource:
+ 14  *
+ 15  *  Channel     Triggers transfers, usually from a hardware event but
+ 16  *              also manually or by "chaining" from DMA completions.
+ 17  *              Each channel is coupled to a Parameter RAM (PaRAM) slot.
+ 18  *
+ 19  *  Slot        Each PaRAM slot holds a DMA transfer descriptor (PaRAM
+ 20  *              "set"), source and destination addresses, a link to a
+ 21  *              next PaRAM slot (if any), options for the transfer, and
+ 22  *              instructions for updating those addresses.  There are
+ 23  *              more than twice as many slots as event channels.
+ 24  *
+ 25  * Each PaRAM set describes a sequence of transfers, either for one large
+ 26  * buffer or for several discontiguous smaller buffers.  An EDMA transfer
+ 27  * is driven only from a channel, which performs the transfers specified
+ 28  * in its PaRAM slot until there are no more transfers.  When that last
+ 29  * transfer completes, the "link" field may be used to reload the channel's
+ 30  * PaRAM slot with a new transfer descriptor.
+ 31  *
+ 32  * The EDMA Channel Controller (CC) maps requests from channels into physical
+ 33  * Transfer Controller (TC) requests when the channel triggers (by hardware
+ 34  * or software events, or by chaining).  The two physical DMA channels provided
+ 35  * by the TCs are thus shared by many logical channels.
+
 ### Learned So Far
 
 Originally we set out to create a kernel driver that facilitated DMA transfers using the EDMA3 Channel Controller on the BBB. We quickly stumbled across the pre-packaged code "edma.c" - located in the Linux Kernel source dir: _/arch/arm/common/edma.c_ 
@@ -23,7 +51,6 @@ From what I can tell they start with the main structure in _"edma.h"_:
     29         unsigned int fifo_level;
     30 };
 `
-
 and then inside _"davinci-pcm.c"_ it is defined inside the main struct for this code: 
 
 `
@@ -40,5 +67,21 @@ struct davinci_runtime_data {
 	struct edmacc_param ram_params;
 };
 `
+also defined is __edmacc_param__: 
+this struct is defined in "/KERNEL/include/linux/platform_data/edma.h"
+`
+ 44 /* PaRAM slots are laid out like this */
+ 45 struct edmacc_param {
+ 46         unsigned int opt;
+ 47         unsigned int src;
+ 48         unsigned int a_b_cnt;
+ 49         unsigned int dst;
+ 50         unsigned int src_dst_bidx;
+ 51         unsigned int link_bcntrld;
+ 52         unsigned int src_dst_cidx;
+ 53         unsigned int ccnt;
+ 54 };
+`
+
 
 
