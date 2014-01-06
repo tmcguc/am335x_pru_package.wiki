@@ -9,6 +9,7 @@ _edma.c_ contains core functions required for DMA transfers. These functions inc
 Terrence found that _"/KERNEL/sound/soc/davinci/davinci-pcm.c"_ is leveraging functions defined in _"edma.c"_ through the prototypes defined in _"platform_data/edma.h"_
 
 From what I can tell they start with the main structure in _"edma.h"_: 
+`
     19 struct davinci_pcm_dma_params {
     20         int channel;                    /* sync dma channel ID */
     21         unsigned short acnt;
@@ -21,6 +22,7 @@ From what I can tell they start with the main structure in _"edma.h"_:
     28         unsigned char convert_mono_stereo;
     29         unsigned int fifo_level;
     30 };
+`
 
 and then inside _"davinci-pcm.c"_ it is defined inside the main struct for this code: 
 
