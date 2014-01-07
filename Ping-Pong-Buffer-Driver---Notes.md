@@ -1,6 +1,7 @@
 ### Setting up BBB for EDMA3 Transfers
 
 __Reminder: (Terrence: look at the SYSCONFIG and CCCFG register using devmem2)__
+
 Basically the hardware (BBB) may not be configured for DMA transfers.
 
      13  * This EDMA3 programming framework exposes two basic kinds of resource:
@@ -33,7 +34,7 @@ Originally we set out to create a kernel driver that facilitated DMA transfers u
 
 _edma.c_ contains core functions required for DMA transfers. These functions include raw READ/WRITE functions to the ARM architecture as well as those required to setup proper data structures and maintaining the correct order of operations as per instructions from the _TRM Section 11.5.3 "Setting up a Transfer"_
 
-### interface to edma.c
+### Interface to edma.c
 
 Terrence found that _"/KERNEL/sound/soc/davinci/davinci-pcm.c"_ is leveraging functions defined in _"edma.c"_ through the prototypes defined in _"platform_data/edma.h"_
 
