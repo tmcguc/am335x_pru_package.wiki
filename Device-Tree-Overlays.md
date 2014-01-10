@@ -80,3 +80,18 @@ root@arm:/home/ubuntu# dmesg |tail
 [  807.815248] edma-dma-engine edma-dma-engine.0: allocated channel for 0:43   
 [  807.815430] edma-dma-engine edma-dma-engine.0: allocated channel for 0:42   
 [  807.825296] bone-capemgr bone_capemgr.9: slot #8: Applied #2 overlays.   
+
+root@arm:/home/ubuntu# echo BB-PRU:00A0 > /sys/devices/bone_capemgr.9/slots   
+root@arm:/home/ubuntu# dmesg |tail    
+[ 1065.502360] bone-capemgr bone_capemgr.9: slot #9: generic override   
+[ 1065.502416] bone-capemgr bone_capemgr.9: bone: Using override eeprom data at slot 9    
+[ 1065.502469] bone-capemgr bone_capemgr.9: slot #9: 'Override Board Name,00A0,Override Manuf,BB-PRU'   
+[ 1065.510481] bone-capemgr bone_capemgr.9: slot #9: Requesting part number/version based 'BB-PRU-00A0.dtbo   
+[ 1065.510553] bone-capemgr bone_capemgr.9: slot #9: Requesting firmware 'BB-PRU-00A0.dtbo' for board-name 'Override Board Name', version '00A0'   
+[ 1065.513095] bone-capemgr bone_capemgr.9: slot #9: dtbo 'BB-PRU-00A0.dtbo' loaded; converting to live tree
+[ 1065.513618] bone-capemgr bone_capemgr.9: slot #9: #1 overlays   
+[ 1065.531731] omap_hwmod: pruss: failed to hardreset   
+[ 1065.555906] bone-capemgr bone_capemgr.9: slot #9: Applied #1 overlays.   
+[ 1065.630271] pruss_uio 4a300000.pruss: pins are not configured from the driver   
+
+
