@@ -56,7 +56,7 @@ Pinmux info is in these files:
 
 
 
-`[  457.222125] bone-capemgr bone_capemgr.9: slot #7: generic override     
+[  457.222125] bone-capemgr bone_capemgr.9: slot #7: generic override     
 [  457.222176] bone-capemgr bone_capemgr.9: bone: Using override eeprom data at slot 7       
 [  457.222230] bone-capemgr bone_capemgr.9: slot #7: 'Override Board Name,00A0,Override Manuf,BB-SPI0-01'     
 [  457.222496] bone-capemgr bone_capemgr.9: slot #7: Requesting part number/version based 'BB-SPI0-01-00A0.dtbo     
@@ -66,4 +66,3 @@ Pinmux info is in these files:
 [  457.317091] edma-dma-engine edma-dma-engine.0: allocated channel for 0:17    
 [  457.317269] edma-dma-engine edma-dma-engine.0: allocated channel for 0:16    
 [  457.325302] bone-capemgr bone_capemgr.9: slot #7: Applied #2 overlays.    
-`
