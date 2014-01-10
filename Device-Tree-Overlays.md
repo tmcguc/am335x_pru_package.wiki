@@ -66,3 +66,17 @@ Pinmux info is in these files:
 [  457.317091] edma-dma-engine edma-dma-engine.0: allocated channel for 0:17    
 [  457.317269] edma-dma-engine edma-dma-engine.0: allocated channel for 0:16    
 [  457.325302] bone-capemgr bone_capemgr.9: slot #7: Applied #2 overlays.    
+  
+  
+root@arm:/home/ubuntu# echo BB-SPI1-01:00A0 > /sys/devices/bone_capemgr.9/slots
+root@arm:/home/ubuntu# dmesg |tail    
+[  807.631824] bone-capemgr bone_capemgr.9: slot #8: Requesting firmware 'BB-SPI1-01-00A0.dtbo' for board-name 'Override Board Name', version '00A0'    
+[  807.635578] bone-capemgr bone_capemgr.9: slot #8: dtbo 'BB-SPI1-01-00A0.dtbo' loaded; converting to live tree    
+[  807.637121] bone-capemgr bone_capemgr.9: slot #8: #2 overlays   
+[  807.647934] of_get_named_gpio_flags exited with status 113   
+[  807.647992] of_get_named_gpio_flags exited with status 7   
+[  807.709979] edma-dma-engine edma-dma-engine.0: allocated channel for 0:45   
+[  807.710173] edma-dma-engine edma-dma-engine.0: allocated channel for 0:44   
+[  807.815248] edma-dma-engine edma-dma-engine.0: allocated channel for 0:43   
+[  807.815430] edma-dma-engine edma-dma-engine.0: allocated channel for 0:42   
+[  807.825296] bone-capemgr bone_capemgr.9: slot #8: Applied #2 overlays.   
