@@ -90,4 +90,13 @@ __The above is stupid, not sure what noting those structs helps for posterity, b
 
 The question I had when analyzing davinci-pcm.c and its contents are the purpose of _substream_ specifically _struct snd_pcm_substream *substream_ - it looks like this is fully defined in __pcm.h__ on Line 374.
 
-@nikolasco says, "it's a [forward declaration](http://en.wikipedia.org/wiki/Forward_declaration) It resolves a circular dep w/ _struct snd_pcm_ops_ and _struct snd_pcm_runtime_ Both depend on _substream all three are defined in sound/pcm.h but C generally requires names to be defined before use"
+@nikolasco says, "it's a [forward declaration](http://en.wikipedia.org/wiki/Forward_declaration) It resolves a circular dependency w/ _struct snd_pcm_ops_ and _struct snd_pcm_runtime_ Both depend on _substream all three are defined in sound/pcm.h but C generally requires names to be defined before use"
+
+What this means is that C requires the struct to be declared before it is used/defined. This helps the compiler optimize for memory and such.
+
+     static void davinci_pcm_enqueue_dma(struct snd_pcm_substream *substream)
+     {
+	     struct davinci_runtime_data *prtd = substream->runtime->private_data;
+	     struct snd_pcm_runtime *runtime = substream->runtime;
+
+__Notes for above: snd_pcm_substream is defind in pcm.h, this function requires an argument of a pointer to that struct. then our davinci_runtime_data *prtd is set equal to substream->runtime->private_data; and this means that substream has a field called runtime which is actually defined as snd_pcm_runtime (if you look in pcm.h) and private_data is defined as a field within the struct snd_pcm_runtime. 
