@@ -101,4 +101,51 @@ What this means is that C requires the struct to be declared before it is used/d
 
 __Notes for above:__ snd_pcm_substream is defind in pcm.h, this function requires an argument of a pointer to that struct. then our davinci_runtime_data *prtd is set equal to substream->runtime->private_data; and this means that substream has a field called runtime which is actually defined as snd_pcm_runtime (if you look in pcm.h) and private_data is defined as a field within the struct snd_pcm_runtime.
 
-###The next important step is to start identifying the order of operations as per the TRM (11.5.3) of Setting up a Transfer in the davinci-pcm.c code
+###Order of operations as per the TRM (11.5.3) of Setting up a Transfer
+
+     Step 1. Initiate DMA Channel
+      	a. Choose Type: DMA
+  	b. Channel Mapping: Program DCHMAP with parameter set number to which the channel maps
+
+In __edma.c__ line 313 map_dmach_param:
+
+***
+      /**
+      * map_dmach_param - Maps channel number to param entry number
+      *
+      * This maps the dma channel number to param entry numberter. In
+      * other words using the DMA channel mapping registers a param entry
+      * can be mapped to any channel
+      *
+      * Callers are responsible for ensuring the channel mapping logic is
+      * included in that particular EDMA variant (Eg : dm646x)
+      *
+      */
+     static void __init map_dmach_param(unsigned ctlr) {
+	     int i;
+             for (i = 0; i < EDMA_MAX_DMACH; i++)
+                  edma_write_array(ctlr, EDMA_DCHMAP , i , (i << 5));
+     }  
+***
+
+  	c. Shadow Region: N/A
+  	d. Triggering: Manual (Test) External (Prod)
+ 	e. Queue: Setup DMAQNUM to map the event to the respective event queue
+      Step 2. Parameter Set Setup
+  	a. Program the PaRAM set number associated with the channel
+  		Ping/Pong Buffering PaRAM Setup
+  		Instead of one parameter set, there are two; one for transferring data to/from the ping buffers and one for transferring data to/from the pong buffers.
+ 		Note: https://github.com/tmcguc/am335x_pru_package/wiki/EDMA3cc-configuration
+      Step 3. Interrupt Setup
+ 	a. Enable the interrupt in the IER/IERH by writing into IESR/IESRH
+ 	b. Ensure that EDMA3CC completion interrupt (global) is enabled properly in the device interrupt controller
+ 	d. Setup the interrupt controller properly to receive the expected EDMA3 interrupt
+      Step 4. Initiate Transfer
+        a. Event Trigger Source
+  	 i. External
+  	 iii. Manually triggered transfers will be initiated by writes to the Event Set Registers (ESR/ESRH)
+      Step 5. Wait for Completion
+ 	a. Interrupts Enabled: EDMA3CC will generate a completion interrupt to the CPU whenever transfer completion results in setting the corresponding bits in the interrupt pending register (IPR/IPRH)
+ 		The set bits must be cleared in the (IPR/IPRH) by writing to corresponding bit in (ICR/ICRH)
+ 
+
