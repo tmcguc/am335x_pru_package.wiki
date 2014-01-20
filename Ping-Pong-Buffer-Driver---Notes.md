@@ -101,4 +101,4 @@ What this means is that C requires the struct to be declared before it is used/d
 
 __Notes for above:__ snd_pcm_substream is defind in pcm.h, this function requires an argument of a pointer to that struct. then our davinci_runtime_data *prtd is set equal to substream->runtime->private_data; and this means that substream has a field called runtime which is actually defined as snd_pcm_runtime (if you look in pcm.h) and private_data is defined as a field within the struct snd_pcm_runtime.
 
-__The next important step is to start identifying the order of operations as per the TRM (11.5.3) of Setting up a Transfer in the davinci-pcm.c code__
+###The next important step is to start identifying the order of operations as per the TRM (11.5.3) of Setting up a Transfer in the davinci-pcm.c code
