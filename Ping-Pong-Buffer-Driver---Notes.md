@@ -86,3 +86,8 @@ this struct is defined in "/KERNEL/include/linux/platform_data/edma.h"
      53         unsigned int ccnt;
      54 };
 
+__The above is stupid, not sure what noting those structs helps for posterity, but whatever__
+
+The question I had when analyzing davinci-pcm.c and its contents are the purpose of _substream_ specifically _struct snd_pcm_substream *substream_ - it looks like this is fully defined in __pcm.h__ on Line 374.
+
+@nikolasco says, "it's a [forward declaration](http://en.wikipedia.org/wiki/Forward_declaration) It resolves a circular dep w/ _struct snd_pcm_ops_ and _struct snd_pcm_runtime_ Both depend on _substream all three are defined in sound/pcm.h but C generally requires names to be defined before use"
