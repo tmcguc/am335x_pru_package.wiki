@@ -107,7 +107,7 @@ __Notes for above:__ snd_pcm_substream is defind in pcm.h, this function require
       	a. Choose Type: DMA
   	b. Channel Mapping: Program DCHMAP with parameter set number to which the channel maps
 
-In __edma.c__ line 313 map_dmach_param:
+In __edma.c__ line 313 map_dmach_param: This shows that edma.c takes care of channel mapping for us up to EDMA_MAX_DMACH which is set to 64. This routine takes the base offset and maps each channel (iterated) adding 32-bytes to the offset to correctly set the addresses for each channel.
 
 ***
       /**
