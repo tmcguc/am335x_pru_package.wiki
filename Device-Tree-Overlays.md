@@ -36,6 +36,11 @@ Verify FW Loaded:
 
 > 6: ff:P-O-L Override Board Name,00A0,Override Manuf,BB-PRU
 
+To get rid of pin conflicts disable HDMI modify /boot/uboot/uEnv.txt add this line:
+optargs=capemgr.disable_partno=BB-BONELT-HDMI
+
+
+
 To Remove Loaded Firmware (6):
 `echo -6 > /sys/devices/bone_capemgr.9/slots`
 
