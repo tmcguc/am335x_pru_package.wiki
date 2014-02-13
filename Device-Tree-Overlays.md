@@ -101,3 +101,9 @@ root@arm:/home/ubuntu# dmesg |tail
 
 ## Starting up our DT overlay
 echo BB-BONE-MIGHTY:00A1 > /sys/devices/bone_capemgr.9/slots
+
+
+
+vim /etc/rc.local
+add 
+echo BB-BONE-MIGHTY:00A1 > /sys/devices/bone_capemgr.9/slots
