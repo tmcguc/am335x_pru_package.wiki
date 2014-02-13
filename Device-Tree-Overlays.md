@@ -99,4 +99,5 @@ root@arm:/home/ubuntu# dmesg |tail
 [ 1065.555906] bone-capemgr bone_capemgr.9: slot #9: Applied #1 overlays.   
 [ 1065.630271] pruss_uio 4a300000.pruss: pins are not configured from the driver   
 
-
+## Starting up our DT overlay
+echo BB-BONE-MIGHTY:00A1 > /sys/devices/bone_capemgr.9/slots
