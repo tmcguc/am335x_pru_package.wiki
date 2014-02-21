@@ -16,7 +16,7 @@ sudo apt-get install tree - very useful for recursively viewing directory trees
      LT_PREREQ([2.2])
      LT_INIT([dlopen])
 
-    AC_CONFIG_MACRO_DIR([m4])
-    AC_CONFIG_SUBDIRS([src test])
-    AC_CONFIG_FILES([Makefile])
-    AC_OUTPUT
+     AC_CONFIG_MACRO_DIR([m4])
+     AC_CONFIG_SUBDIRS([src test])
+     AC_CONFIG_FILES([Makefile])
+     AC_OUTPUT
