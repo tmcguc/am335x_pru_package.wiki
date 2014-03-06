@@ -1,6 +1,8 @@
 # References
 
 [Ubuntu setting up NFS](https://help.ubuntu.com/community/SettingUpNFSHowTo)
+
+
 [1][beaglebone black nfs root Debian](http://www.embeddedhobbyist.com/debian-tips/beaglebone-black/beaglebone-black-nfs-root/)
 
 [2][EEwiki BBB, good notes on setting up BBB SD card ubuntu, debian etc](http://eewiki.net/display/linuxonarm/BeagleBone+Black)
