@@ -20,6 +20,6 @@ Type in
 
 And you should see the module init and exit messages:
 
-[747023.661435] Hello Example OUTTREE Init 
+`[747023.661435] Hello Example OUTTREE Init `
 
-[747098.635380]  Hello Example Exit
+`[747098.635380]  Hello Example Exit`
