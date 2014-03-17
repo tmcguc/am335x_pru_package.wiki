@@ -18,4 +18,8 @@ Type in
 
 `dmesg|tail`
 
-And you should see the module init and exit messages
+And you should see the module init and exit messages:
+
+[747023.661435] Hello Example OUTTREE Init 
+
+[747098.635380]  Hello Example Exit
