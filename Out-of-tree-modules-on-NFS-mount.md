@@ -4,6 +4,7 @@ Running this command tells makre were the linux file sysyem is then builds the m
 
 
 `sudo insmod hello2.ko`
+
 `lsmod`
 
 `sudo rmmod hello2.ko`
