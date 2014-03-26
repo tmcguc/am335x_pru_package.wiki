@@ -101,7 +101,7 @@ root@arm:/home/ubuntu# dmesg |tail
 
 ## Starting up our DT overlay
 
-'dtc -O dtb -o BB-BONE-MIGHTY-00A1.dtbo -b 0 -@ BB-BONE-MIGHTY-00A1.dts'
+`dtc -O dtb -o BB-BONE-MIGHTY-00A1.dtbo -b 0 -@ BB-BONE-MIGHTY-00A1.dts`
 
 echo BB-BONE-MIGHTY:00A1 > /sys/devices/bone_capemgr.9/slots
 
