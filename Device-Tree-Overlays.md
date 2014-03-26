@@ -100,6 +100,9 @@ root@arm:/home/ubuntu# dmesg |tail
 [ 1065.630271] pruss_uio 4a300000.pruss: pins are not configured from the driver   
 
 ## Starting up our DT overlay
+
+'dtc -O dtb -o BB-BONE-MIGHTY-00A1.dtbo -b 0 -@ BB-BONE-MIGHTY-00A1.dts'
+
 echo BB-BONE-MIGHTY:00A1 > /sys/devices/bone_capemgr.9/slots
 
 
