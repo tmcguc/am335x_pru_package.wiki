@@ -10,4 +10,4 @@
   
 >[1476596.330495] sdd: detected capacity change from 3965190144 to 0  
 
->mightydev2@mightydev2-desktop ~ $ sudo dd if=MightLTS_4_20_16.img.img of=/dev/sdd bs=4M'
+>mightydev2@mightydev2-desktop ~ $ sudo dd if=MightLTS_4_20_16.img of=/dev/sdd bs=4M
